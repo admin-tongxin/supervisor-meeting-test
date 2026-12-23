@@ -22,6 +22,8 @@ button{font:inherit;min-height:46px;padding:8px 16px;border-radius:8px;border:1p
 button.p{background:var(--main);color:#fff}button.d{border-color:var(--bad);color:var(--bad)}button:disabled{opacity:.5}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7db4d8;outline-offset:1px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+.act{justify-content:flex-end;margin-top:20px}.req{font-size:13px;color:#8a94a0}footer .link{font-size:15px;min-height:44px;padding:8px 4px}
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:4px}
 .past,.past .sub,.past .tag,.past a{color:var(--sub)}
 .f,fieldset{display:block;margin:20px 0;border:0;padding:0;min-width:0}legend,.f label>span{display:block;font-weight:600;padding:0;margin-bottom:6px}.opt{font-weight:400;color:var(--sub);font-size:15px}
@@ -30,11 +32,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 footer{text-align:center;margin:24px 0}button.link{border:0;background:none;text-decoration:underline;font-weight:400}ul{margin:6px 0;padding-left:22px}li{margin:6px 0}
 dialog{border:0;border-radius:12px;padding:20px;width:min(92vw,420px);color:inherit;white-space:pre-line}dialog::backdrop{background:rgba(20,30,40,.5)}
 input[type=text],input[type=number],select,textarea{font:inherit;width:100%;min-height:46px;padding:10px;border:1px solid #9aa6b2;border-radius:8px;background:#fff;color:inherit}input.num{width:112px;margin-right:8px}::placeholder{color:var(--sub);opacity:1}
-textarea{display:block;min-height:96px}textarea.s{min-height:72px}
+textarea{display:block;min-height:96px}textarea.s{min-height:78px}
 .who{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.pick{display:flex;align-items:flex-start;gap:10px;min-height:52px;padding:4px 0;line-height:1.35}.pick input{width:22px;height:22px;margin:1px 0 0;flex:none}.pick small{display:block;font-size:14px;color:var(--sub)}.pick.off{color:var(--sub)}
 .seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.seg label{position:relative;display:block}.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .seg span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid #9aa6b2;border-radius:8px;background:#fff}.seg input:checked+span{background:var(--main);border-color:var(--main);color:#fff;font-weight:600}.seg input:focus-visible+span{outline:3px solid #7db4d8;outline-offset:1px}.seg.bad span{border-color:var(--bad)}
-button.p{min-height:48px;font-weight:600}button.t{border:0;background:none;font-size:16px;font-weight:600;min-width:44px;min-height:44px;padding:8px 0 8px 12px;flex:none}button.a{width:100%;margin-top:14px}button.w{border:0;background:none;padding:0;font-size:15px;min-height:44px;margin-top:24px;color:var(--sub);text-decoration:underline}
+button.p{min-height:48px;font-weight:600}button.t{border:0;background:none;font-size:16px;font-weight:600;min-width:44px;min-height:44px;padding:8px 0 8px 12px;flex:none}button.a{width:100%;margin-top:14px}button.w{border:0;background:none;padding:0;font-size:15px;min-height:44px;margin-right:auto;color:var(--sub);text-decoration:underline}
 @media(min-width:640px){.who{grid-template-columns:1fr 1fr 1fr}button.a{width:auto}}
 #msg{position:sticky;top:0;z-index:2;padding:12px 16px;background:#e3f1e6;border-bottom:1px solid #a9cfb1}#msg.wait{background:#fff;border-color:var(--line)}#msg.bad{background:#fbe6e4;border-color:#e5b0ab}
 .date{font-weight:600;margin:0 0 20px}h1:focus{outline:0}
@@ -45,10 +47,10 @@ button.p{min-height:48px;font-weight:600}button.t{border:0;background:none;font-
 <div id="msg" role="status" aria-live="polite" hidden></div>
 <main id="app"><p>載入中…</p></main>
 <script>
-const VERSIONS = [{"version":"1.1.0","date":"","items":[{"text":"瀏覽器的上一頁、手機左滑都能回到首頁，不會離開網站","req":["1-2-3"]},{"text":"填到一半離開，內容會保留 24 小時","req":["2-2-5"]},{"text":"從哪一場按「新增議題」就登記哪一場，不會選錯日期","req":["2-1-4"]},{"text":"新增「會議性質」：做決定、討論意見、同步資訊","req":["2-2-2"]},{"text":"會議資料分成「會前請先看」和「開會時會用到」，可以放多份","req":["2-2-3"]},{"text":"提案人留在受邀人清單中，標示「自動出席」","req":["2-3-3"]},{"text":"首頁每個議題的「修改」放在標題右側，重點集中成一行","req":["1-3-2"]},{"text":"表單刪去說明小字；受邀人改成兩欄，不必捲很久","req":["2-2-7","2-3-4"]},{"text":"修改時增減受邀人，會先列出人名確認，再寄信","req":["3-1-4"]},{"text":"名單依部門順序排列；網頁名稱改為「主管會議議題登記站」","req":["5-2-4","1-1-2"]}]},{"version":"1.0.0","date":"2026-12-23","items":[{"text":"主管用手機打開連結就能登記議題、選受邀人，不必登入","req":["2-1-1","2-4-1","1-1-1"]},{"text":"送出後立刻寄信給受邀人；週二 16:00 寄出最後通知與日曆邀請","req":["4-1-1","4-2-1","4-4-1"]},{"text":"這一場沒有議題時，自動通知會議取消；假日標示休假停開","req":["5-1-1","5-1-2"]},{"text":"週三 12:00 前可以追加議題，會議開始前可以修改或撤回","req":["3-1-1","2-1-3","3-1-2","3-2-1"]},{"text":"漏填或填錯時，紅字顯示在該欄位下方","req":["2-2-4"]},{"text":"過去的場次用灰字，登記狀態放在日期右邊","req":["1-2-1","1-2-2"]},{"text":"可以查看每一版調整了什麼","req":["6-3-1"]}]}];
+const VERSIONS = [{"version":"1.1.0","date":"","items":[{"text":"瀏覽器的上一頁、手機左滑都能回到首頁，不會離開網站","req":["1-2-3"]},{"text":"填到一半離開，內容會保留 24 小時","req":["2-2-5"]},{"text":"從哪一場按「新增議題」就登記哪一場，不會選錯日期","req":["2-1-4"]},{"text":"新增「會議性質」：做決定、討論意見、同步資訊","req":["2-2-2"]},{"text":"會議資料分成「會前希望與會同仁先過目」和「開會時會一起討論的文件」，可以放多份","req":["2-2-3"]},{"text":"提案人留在受邀人清單中，標示「自動出席」","req":["2-3-3"]},{"text":"首頁每個議題的「修改」放在標題右側，重點集中成一行","req":["1-3-2"]},{"text":"表單刪去說明小字；受邀人改成兩欄，不必捲很久","req":["2-2-7","2-3-4"]},{"text":"修改時增減受邀人，會先列出人名確認，再寄信","req":["3-1-4"]},{"text":"「儲存修改」放在右下角，「撤回議題」改成左邊的小字；撤回視窗以「保留議題」為預設","req":["3-2-1"]},{"text":"名單依部門順序排列；網頁名稱改為「主管會議議題登記站」","req":["5-2-4","1-1-2"]}]},{"version":"1.0.0","date":"2026-12-23","items":[{"text":"主管用手機打開連結就能登記議題、選受邀人，不必登入","req":["2-1-1","2-4-1","1-1-1"]},{"text":"送出後立刻寄信給受邀人；週二 16:00 寄出最後通知與日曆邀請","req":["4-1-1","4-2-1","4-4-1"]},{"text":"這一場沒有議題時，自動通知會議取消；假日標示休假停開","req":["5-1-1","5-1-2"]},{"text":"週三 12:00 前可以追加議題，會議開始前可以修改或撤回","req":["3-1-1","2-1-3","3-1-2","3-2-1"]},{"text":"漏填或填錯時，紅字顯示在該欄位下方","req":["2-2-4"]},{"text":"過去的場次用灰字，登記狀態放在日期右邊","req":["1-2-1","1-2-2"]},{"text":"可以查看每一版調整了什麼","req":["6-3-1"]}]}];
 const API = 'https://script.google.com/macros/s/AKfycbxlesZ64yUzKL9JAzKLQZJ98mmv-1ds_lIfUDqcnzocY6UAYGq3vrkXAltgZ0IpDMGR/exec';
 const app = document.getElementById('app'), bar = document.getElementById('msg');
-const NAME = '同心醫療：主管會議議題登記站', KINDS = ['做決定', '討論意見', '同步資訊'];
+const NAME = '同心醫療：主管會議議題登記站', PRE = '會前希望與會同仁先過目', USE = '開會時會一起討論的文件', KINDS = ['做決定', '討論意見', '同步資訊'];
 let S = null, busy = false, keyNow = '', homeAt = 0, homeFrom = '', afterHome = null;
 // 一律用 textContent 放資料，避免輸入內容被當成網頁程式
 function h(tag, attrs, ...kids) {
@@ -68,6 +70,8 @@ async function call(q) {
   if (r.state) S = r.state;
   return r;
 }
+/** 說明和網址寫在同一行時，把網址換到下一行 */
+const urlLine = t => t.replace(/(\S)[ \t　]+(?=https?:\/\/)/g, '$1\n');
 /** 把文字中的網址變成可點的連結；只接受 http(s)，其他文字照原樣顯示 */
 function links(text) {
   const out = [], re = /https?:\/\/[!-~]+|(?:www\.|(?:[a-z0-9-]+\.)+[a-z]{2,}\/)[!-~]*/ig; let at = 0, m;
@@ -120,7 +124,7 @@ function home() {
         m.issues.length ? h('p', { className: 'sub' }, m.issues.length + ' 個議題，合計 ' + mins(m) + ' 分鐘') : !m.canAdd && !m.stop && h('p', { className: 'sub' }, '沒有議題'),
         m.issues.map((i, n) => h('div', { className: 'issue' }, h('div', { className: 'ih' }, h('h3', {}, (n + 1) + '. ' + i.title), m.canEdit && h('button', { className: 't', 'data-k': 'edit|' + i.id, 'aria-label': '修改「' + i.title + '」', onclick: () => go({ view: 'form', date: m.date, id: i.id }, 'edit|' + i.id) }, drafts.get('edit|' + i.id) ? '繼續修改' : '修改')),
           h('p', { className: 'sub' }, [i.goal, i.minutes + ' 分鐘', i.proposerName + '提案'].filter(Boolean).join('・')), h('p', {}, links(i.purpose)), h('p', {}, '受邀人：' + i.inviteeNames),
-          i.pre && [h('p', { className: 'cap' }, '會前請先看'), h('p', {}, links(i.pre))], i.use && [h('p', { className: 'cap' }, '開會時會用到'), h('p', {}, links(i.use))])),
+          i.pre && [h('p', { className: 'cap' }, PRE), h('p', {}, links(urlLine(i.pre)))], i.use && [h('p', { className: 'cap' }, USE), h('p', {}, links(urlLine(i.use)))])),
         m.canAdd && h('button', { className: 'a', 'data-k': nk, onclick: () => go({ view: 'form', date: m.date }, nk) }, has ? '繼續填寫' : '＋ 新增議題'));
     }), foot());
   if (busy) app.querySelectorAll('button').forEach(b => { b.disabled = true; });
@@ -129,12 +133,12 @@ function home() {
 const versions = () => VERSIONS.filter(v => v.date || S.test);
 function foot() {
   const v = versions()[0];
-  return v && h('footer', {}, h('button', { className: 'link', 'data-k': 'log', onclick: () => go({ view: 'log' }, 'log') }, '第 ' + v.version + ' 版' + (v.date ? '' : '（測試中）') + '・版更記錄'));
+  return v && h('footer', { className: 'sub' }, '第 ' + v.version + ' 版' + (v.date ? '' : '（測試中）') + '・', h('button', { className: 'link', 'data-k': 'log', onclick: () => go({ view: 'log' }, 'log') }, '版更記錄'));
 }
 function log() {
   say('');
   show(h('h1', {}, '版更記錄'), ...versions().map(v => h('section', { className: 'card' }, h('div', { className: 'head' }, h('h2', {}, '第 ' + v.version + ' 版'), h('span', { className: 'tag' + (v.date ? '' : ' w') }, v.date || '測試中')),
-    h('ul', {}, v.items.map(i => h('li', {}, i.text, h('span', { className: 'sub' }, '（需求 ' + i.req.join('、') + '）')))))), backBtn());
+    h('ul', {}, v.items.map(i => h('li', {}, i.text, h('span', { className: 'req' }, '（需求 ' + i.req.join('、') + '）')))))), backBtn());
   scrollTo(0, 0);
 }
 const people = (list, first) => h('select', {}, h('option', { value: '' }, first), list.map(p => h('option', { value: p.id }, p.name + (p.dept ? '（' + p.dept + '）' : ''))));
@@ -161,13 +165,13 @@ function makeFields() {
   };
   return { all, add, showErrors };
 }
-/** 彈出式確認視窗；按確認回傳 true。danger 表示不能復原的動作，用紅色 */
+/** 彈出式確認視窗；按確認回傳 true。danger 表示不能復原的動作：確認用紅框，保留才是實心的預設選項 */
 function ask(title, text, yesText, noText, danger) {
   return new Promise(done => {
-    const d = h('dialog', { 'aria-labelledby': 'dlg-t' }, h('h2', { id: 'dlg-t' }, title), h('p', {}, text),
-      h('div', { className: 'row' }, h('button', { className: danger ? 'd' : 'p', onclick: () => d.close('yes') }, yesText), h('button', { onclick: () => d.close('') }, noText)));
+    const d = h('dialog', { 'aria-labelledby': 'dlg-t' }, h('h2', { id: 'dlg-t' }, title), h('p', {}, text)), yes = h('button', { className: danger ? 'd' : 'p', onclick: () => d.close('yes') }, yesText), no = h('button', { className: danger ? 'p' : '', onclick: () => d.close('') }, noText);
+    d.append(h('div', { className: 'row act' }, danger ? [yes, no] : [no, yes]));
     d.addEventListener('close', () => { d.remove(); done(d.returnValue === 'yes'); });
-    document.body.append(d); d.showModal(); d.querySelectorAll('button')[1].focus();
+    document.body.append(d); d.showModal(); no.focus();
   });
 }
 const newId = () => 'r' + Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
@@ -180,7 +184,7 @@ function form(m, i) {
   const reqId = D && D.reqId || newId(), F = makeFields(), first = JSON.stringify(v);
   const by = people(i ? S.people : S.people.filter(p => p.chief), i ? '請選擇您的名字' : '請選擇'); by.value = v.by; if (by.selectedIndex < 0) by.value = '';
   const text = (k, max, tag, eg, cls) => h(tag || 'input', Object.assign({ maxLength: max, value: v[k], placeholder: eg || '', className: cls || '' }, tag ? {} : { type: 'text' }));
-  const title = text('title', 100), purpose = text('purpose', 1000, 'textarea', '例：是否同意三月起調整門診時段？'), pre = text('pre', 2000, 'textarea', '例：第 2 頁費用比較 https://…', 's'), use = text('use', 4000, 'textarea', '例：逐項討論的報價單 https://…', 's');
+  const title = text('title', 100), purpose = text('purpose', 1000, 'textarea', '例：是否同意三月起調整門診時段？'), pre = text('pre', 2000, 'textarea', '例：第 2 頁費用比較\nhttps://…', 's'), use = text('use', 4000, 'textarea', '例：逐項討論的報價單\nhttps://…', 's');
   const min = h('input', { className: 'num', type: 'number', min: 1, max: 600, inputMode: 'numeric', value: v.minutes });
   const goal = h('div', { className: 'seg' }, KINDS.map(g => h('label', {}, h('input', { type: 'radio', name: 'goal', value: g, checked: v.goal === g }), h('span', {}, g))));
   const goalOf = () => (goal.querySelector('input:checked') || {}).value || '';
@@ -250,8 +254,8 @@ function form(m, i) {
   const page = h('div', { oninput: save, onchange: save }, h1, when, dateBox, noKeep,
     !i && byBox, F.add('title', '議題名稱', title), F.add('goal', '會議性質', goal, true), F.add('purpose', '會議目的', purpose), minBox,
     i && !m.canInvite && h('p', { className: 'sub' }, '已過週三 12:00，只能移除受邀人'), F.add('invitees', '受邀人（至少一位）', box, true),
-    h('div', { className: 'zone' }, h('h2', {}, '會議資料')), F.add('pre', '會前請先看', pre, false, true), F.add('use', '開會時會用到', use, false, true),
-    i && h('div', { className: 'zone' }, byBox), h('div', { className: 'row' }, send, h('button', { onclick: leave }, '返回')), off);
+    h('div', { className: 'zone' }, h('h2', {}, '會議資料')), F.add('pre', PRE, pre, false, true), F.add('use', USE, use, false, true),
+    i && h('div', { className: 'zone' }, byBox), h('div', { className: 'row act' }, off, h('button', { onclick: leave }, '返回'), send));
   show(page);
   if (stale) say('這個議題已被更新，以下是最新內容；您先前沒有儲存的修改沒有套用。', 1);
   scrollTo(0, 0); h1.focus({ preventScroll: true });
