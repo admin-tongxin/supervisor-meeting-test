@@ -89,7 +89,7 @@ function form(m, i) {
   const min = h('input', { type: 'number', min: 1, max: 600, inputMode: 'numeric', value: i ? i.minutes : '' }), note = h('textarea', { maxLength: 2000, value: i ? i.note : '' }), link = h('input', { type: 'url', maxLength: 1000, placeholder: 'https://', value: i ? i.link : '' });
   const chosen = new Set(i ? i.invitees : []), box = h('div', {});
   const draw = () => { const me = i ? i.proposer : by.value; chosen.delete(me);
-    box.replaceChildren(...S.people.filter(p => p.id !== me).map(p => { const lock = !p.mail || (i && !m.canInvite && !i.invitees.includes(p.id));
+    box.replaceChildren(...S.people.filter(p => p.id !== me).concat((i && i.gone || []).map(p => ({ id: p.id, name: p.name + '（已停用）', dept: '', mail: true }))).map(p => { const lock = !p.mail || (i && !m.canInvite && !i.invitees.includes(p.id));
       return h('label', { className: 'pick' + (lock ? ' off' : '') }, h('input', { type: 'checkbox', checked: chosen.has(p.id), disabled: !!lock && !chosen.has(p.id), onchange: e => e.target.checked ? chosen.add(p.id) : chosen.delete(p.id) }), h('span', {}, p.name + (p.dept ? '（' + p.dept + '）' : '') + (p.mail ? '' : '　沒有信箱'))); })); };
   by.addEventListener('change', draw); draw();
   const send = h('button', { className: 'p', onclick: async () => {
