@@ -39,7 +39,7 @@ textarea{min-height:96px}
 <div id="msg" role="status" aria-live="polite" hidden></div>
 <main id="app"><p>載入中…</p></main>
 <script>
-const VERSIONS = [{"version":"1.0.0","date":"","items":[{"text":"主管用手機打開連結就能登記議題、選受邀人，不必登入","req":["1-1","1-6","4-2"]},{"text":"送出後立刻寄信給受邀人；週二 16:00 寄出最後通知與日曆邀請","req":["2-1","2-2","3-1"]},{"text":"這一場沒有議題時，自動通知會議取消；假日標示休假停開","req":["5-2","5-3"]},{"text":"週三 12:00 前可以追加議題，會議開始前可以修改或撤回","req":["1-7","1-8","1-13","1-14"]},{"text":"漏填或填錯時，紅字顯示在該欄位下方","req":["1-15"]},{"text":"過去的場次用灰字，登記狀態放在日期右邊","req":["4-3","4-4"]},{"text":"可以查看每一版調整了什麼","req":["4-5"]}]}];
+const VERSIONS = [{"version":"1.0.0","date":"2026-12-23","items":[{"text":"主管用手機打開連結就能登記議題、選受邀人，不必登入","req":["1-1","1-6","4-2"]},{"text":"送出後立刻寄信給受邀人；週二 16:00 寄出最後通知與日曆邀請","req":["2-1","2-2","3-1"]},{"text":"這一場沒有議題時，自動通知會議取消；假日標示休假停開","req":["5-2","5-3"]},{"text":"週三 12:00 前可以追加議題，會議開始前可以修改或撤回","req":["1-7","1-8","1-13","1-14"]},{"text":"漏填或填錯時，紅字顯示在該欄位下方","req":["1-15"]},{"text":"過去的場次用灰字，登記狀態放在日期右邊","req":["4-3","4-4"]},{"text":"可以查看每一版調整了什麼","req":["4-5"]}]}];
 const API = 'https://script.google.com/macros/s/AKfycbxlesZ64yUzKL9JAzKLQZJ98mmv-1ds_lIfUDqcnzocY6UAYGq3vrkXAltgZ0IpDMGR/exec';
 const app = document.getElementById('app'), bar = document.getElementById('msg');
 let S = null, busy = false;
