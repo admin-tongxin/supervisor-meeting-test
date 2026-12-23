@@ -26,6 +26,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .f,fieldset{display:block;margin:16px 0;border:0;padding:0;min-width:0}legend,.f label>span{font-weight:600;padding:0}
 .err{color:var(--bad);font-size:16px;margin:4px 0 0}input.bad,select.bad,textarea.bad{border-color:var(--bad)!important}
 .zone{border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+footer{text-align:center;margin:24px 0}button.link{border:0;background:none;text-decoration:underline;font-weight:400}ul{margin:6px 0;padding-left:22px}li{margin:6px 0}
 dialog{border:0;border-radius:12px;padding:20px;width:min(92vw,420px);color:inherit;white-space:pre-line}dialog::backdrop{background:rgba(20,30,40,.5)}
 input[type=text],input[type=number],input[type=url],select,textarea{font:inherit;width:100%;min-height:46px;padding:10px;border:1px solid #9aa6b2;border-radius:8px;background:#fff;color:inherit;margin-top:4px}
 textarea{min-height:96px}
@@ -38,6 +39,7 @@ textarea{min-height:96px}
 <div id="msg" role="status" aria-live="polite" hidden></div>
 <main id="app"><p>載入中…</p></main>
 <script>
+const VERSIONS = [{"version":"1.0.0","date":"","items":[{"text":"主管用手機打開連結就能登記議題、選受邀人，不必登入","req":["1-1","1-6","4-2"]},{"text":"送出後立刻寄信給受邀人；週二 16:00 寄出最後通知與日曆邀請","req":["2-1","2-2","3-1"]},{"text":"這一場沒有議題時，自動通知會議取消；假日標示休假停開","req":["5-2","5-3"]},{"text":"週三 12:00 前可以追加議題，會議開始前可以修改或撤回","req":["1-7","1-8","1-13","1-14"]},{"text":"漏填或填錯時，紅字顯示在該欄位下方","req":["1-15"]},{"text":"過去的場次用灰字，登記狀態放在日期右邊","req":["4-3","4-4"]},{"text":"可以查看每一版調整了什麼","req":["4-5"]}]}];
 const API = 'https://script.google.com/macros/s/AKfycbxlesZ64yUzKL9JAzKLQZJ98mmv-1ds_lIfUDqcnzocY6UAYGq3vrkXAltgZ0IpDMGR/exec';
 const app = document.getElementById('app'), bar = document.getElementById('msg');
 let S = null, busy = false;
@@ -79,7 +81,20 @@ function home() {
           i.note && h('p', {}, '補充說明：' + i.note), /^https?:\/\//i.test(i.link) && h('p', {}, h('a', { href: i.link, target: '_blank', rel: 'noopener noreferrer' }, '開啟資料連結')),
           m.canEdit && h('div', { className: 'row' }, h('button', { onclick: () => form(m, i) }, '修改')))),
         m.canAdd && h('div', { className: 'row' }, h('button', { className: 'p', onclick: () => form(m) }, '新增議題')));
-    }));
+    }), foot());
+}
+// 正式頁只列已發布（有日期）的版本；測試頁另外列出測試中的版本
+const versions = () => VERSIONS.filter(v => v.date || S.test);
+function foot() {
+  const v = versions()[0];
+  return v && h('footer', {}, h('button', { className: 'link', onclick: log }, '第 ' + v.version + ' 版' + (v.date ? '' : '（測試中）') + '・版更記錄'));
+}
+function log() {
+  say('');
+  const back = () => h('div', { className: 'row' }, h('button', { onclick: () => { home(); scrollTo(0, 0); } }, '返回'));
+  show(h('h1', {}, '版更記錄'), back(), ...versions().map(v => h('section', { className: 'card' }, h('div', { className: 'head' }, h('h2', {}, '第 ' + v.version + ' 版'), h('span', { className: 'tag' + (v.date ? '' : ' w') }, v.date || '測試中')),
+    h('ul', {}, v.items.map(i => h('li', {}, i.text, h('span', { className: 'sub' }, '（需求 ' + i.req.join('、') + '）')))))), h('p', { className: 'sub' }, '版本號的三個數字：第一個是使用方式大幅改變，第二個是新增功能，第三個是修正錯誤或小調整。'), back());
+  scrollTo(0, 0);
 }
 const people = (list, first) => h('select', {}, h('option', { value: '' }, first), list.map(p => h('option', { value: p.id }, p.name + (p.dept ? '（' + p.dept + '）' : ''))));
 /** 欄位與它下方的紅字錯誤訊息 */
