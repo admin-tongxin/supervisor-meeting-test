@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>主管會議</title>
+<style>
+:root{--ink:#1f2a37;--sub:#5b6776;--line:#d9dfe6;--bg:#f4f6f8;--main:#1b5e8a;--warn:#9a4b00;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:16px 16px 60px}
+h1{font-size:24px;margin:4px 0}h2{font-size:20px;margin:0}h3{font-size:18px;margin:0}
+p{margin:4px 0}.sub{color:var(--sub);font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+.stop{background:#eceff2}.issue{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;white-space:pre-line}
+.tag{display:inline-block;font-size:14px;border:1px solid currentColor;border-radius:4px;padding:0 6px;color:var(--sub)}
+.tag.w{color:var(--warn)}
+button{font:inherit;min-height:46px;padding:8px 16px;border-radius:8px;border:1px solid var(--main);background:#fff;color:var(--main);cursor:pointer}
+button.p{background:var(--main);color:#fff}button.d{border-color:var(--bad);color:var(--bad)}button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7db4d8;outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+label.f,fieldset{display:block;margin:16px 0;border:0;padding:0}legend,label.f>span{font-weight:600;padding:0}
+input[type=text],input[type=number],input[type=url],select,textarea{font:inherit;width:100%;min-height:46px;padding:10px;border:1px solid #9aa6b2;border-radius:8px;background:#fff;color:inherit;margin-top:4px}
+textarea{min-height:96px}
+.pick{display:flex;align-items:center;gap:10px;min-height:44px}.pick input{width:22px;height:22px;flex:none}.pick.off{color:#8a94a0}
+#msg{position:sticky;top:0;z-index:2;padding:12px 16px;background:#e3f1e6;border-bottom:1px solid #a9cfb1}#msg.bad{background:#fbe6e4;border-color:#e5b0ab}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="msg" role="status" aria-live="polite" hidden></div>
+<main id="app"><p>載入中…</p></main>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbxlesZ64yUzKL9JAzKLQZJ98mmv-1ds_lIfUDqcnzocY6UAYGq3vrkXAltgZ0IpDMGR/exec';
+const app = document.getElementById('app'), bar = document.getElementById('msg');
+let S = null, busy = false;
+// 一律用 textContent 放資料，避免輸入內容被當成網頁程式
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  Object.entries(attrs || {}).forEach(([k, v]) => { if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k in e && k !== 'list') e[k] = v; else e.setAttribute(k, v); });
+  kids.flat().forEach(k => { if (k != null && k !== false) e.append(k); });
+  return e;
+}
+const show = (...kids) => app.replaceChildren(...kids.flat().filter(k => k != null && k !== false && k !== ''));
+function say(t, bad) { bar.textContent = t || ''; bar.className = bad ? 'bad' : ''; bar.hidden = !t; }
+async function call(q) {
+  let r;
+  try {
+    const x = await fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(Object.assign({ key: location.hash.slice(1) }, q)) });
+    r = await x.json();
+  } catch (e) { r = { ok: false, msg: '連線失敗，請檢查網路後再按一次' }; }
+  if (r.state) S = r.state;
+  return r;
+}
+const mins = m => m.issues.reduce((a, i) => a + i.minutes, 0);
+const who = id => { const p = S.people.find(x => x.id === id); return p ? p.name : ''; };
+function status(m) {
+  if (m.stop) return ['休假停開' + (m.reason ? '：' + m.reason : ''), 1];
+  if (m.ended) return ['已開完', 0];
+  if (!m.canAdd) return ['已停止登記', 0];
+  if (m.notice === '已取消') return ['已通知取消，仍可追加', 1];
+  if (m.notice) return ['最後通知已寄出，仍可追加', 1];
+  return ['可登記', 0];
+}
+function home() {
+  show(h('h1', {}, '主管會議'), h('p', { className: 'sub' }, '每週三 14:00～15:00。週二 16:00 寄出最後通知，週三 12:00 前可追加議題。'),
+    S.test && h('p', {}, h('span', { className: 'tag w' }, '測試模式：只使用虛構人名')),
+    ...S.meetings.map(m => { const [t, w] = status(m);
+      return h('section', { className: 'card' + (m.stop ? ' stop' : '') }, h('h2', {}, m.label), h('p', {}, h('span', { className: 'tag' + (w ? ' w' : '') }, t)),
+        m.issues.length ? h('p', { className: 'sub' }, m.issues.length + ' 個議題，合計 ' + mins(m) + ' 分鐘') : h('p', { className: 'sub' }, '目前沒有議題'),
+        m.issues.map((i, n) => h('div', { className: 'issue' }, h('h3', {}, (n + 1) + '. ' + i.title), h('p', {}, '目的：' + i.purpose), h('p', {}, '時間：' + i.minutes + ' 分鐘'), h('p', {}, '提案人：' + i.proposerName), h('p', {}, '受邀人：' + i.inviteeNames),
+          i.note && h('p', {}, '補充說明：' + i.note), /^https?:\/\//i.test(i.link) && h('p', {}, h('a', { href: i.link, target: '_blank', rel: 'noopener noreferrer' }, '開啟資料連結')),
+          m.canEdit && h('div', { className: 'row' }, h('button', { onclick: () => form(m, i) }, '修改'), h('button', { className: 'd', onclick: () => withdraw(m, i) }, '撤回')))),
+        m.canAdd && h('div', { className: 'row' }, h('button', { className: 'p', onclick: () => form(m) }, '新增議題')));
+    }));
+}
+const field = (label, el) => h('label', { className: 'f' }, h('span', {}, label), el);
+const people = (list, first) => h('select', {}, h('option', { value: '' }, first), list.map(p => h('option', { value: p.id }, p.name + (p.dept ? '（' + p.dept + '）' : ''))));
+function form(m, i) {
+  say('');
+  const reqId = 'r' + Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
+  const by = people(i ? S.people : S.people.filter(p => p.chief), '請選擇');
+  const date = h('select', {});
+  const dates = v => { const ok = S.meetings.filter(x => x.canAdd); date.replaceChildren(...ok.map(x => h('option', { value: x.date }, x.label))); date.value = ok.some(x => x.date === v) ? v : (ok[0] || {}).date || ''; };
+  dates(m.date);
+  const title = h('input', { type: 'text', maxLength: 100, value: i ? i.title : '' }), purpose = h('textarea', { maxLength: 1000, placeholder: '需要大家討論或決定什麼', value: i ? i.purpose : '' });
+  const min = h('input', { type: 'number', min: 1, max: 600, inputMode: 'numeric', value: i ? i.minutes : '' }), note = h('textarea', { maxLength: 2000, value: i ? i.note : '' }), link = h('input', { type: 'url', maxLength: 1000, placeholder: 'https://', value: i ? i.link : '' });
+  const chosen = new Set(i ? i.invitees : []), box = h('div', {});
+  const draw = () => { const me = i ? i.proposer : by.value; chosen.delete(me);
+    box.replaceChildren(...S.people.filter(p => p.id !== me).map(p => { const lock = !p.mail || (i && !m.canInvite && !i.invitees.includes(p.id));
+      return h('label', { className: 'pick' + (lock ? ' off' : '') }, h('input', { type: 'checkbox', checked: chosen.has(p.id), disabled: !!lock && !chosen.has(p.id), onchange: e => e.target.checked ? chosen.add(p.id) : chosen.delete(p.id) }), h('span', {}, p.name + (p.dept ? '（' + p.dept + '）' : '') + (p.mail ? '' : '　沒有信箱'))); })); };
+  by.addEventListener('change', draw); draw();
+  const send = h('button', { className: 'p', onclick: async () => {
+    if (busy) return;
+    if (!by.value) return say(i ? '請先選擇您的名字' : '請選擇提案人', 1);
+    busy = send.disabled = true; say('送出中，請稍候…');
+    const q = { title: title.value, purpose: purpose.value, minutes: min.value, note: note.value, link: link.value, invitees: [...chosen] };
+    const r = await call(i ? Object.assign(q, { action: 'update', id: i.id, editor: by.value }) : Object.assign(q, { action: 'create', requestId: reqId, date: date.value, proposer: by.value }));
+    busy = send.disabled = false; say(r.msg, !r.ok);
+    if (r.ok) { home(); scrollTo(0, 0); } else if (!i && r.state && !S.meetings.some(x => x.date === date.value && x.canAdd)) { dates(''); say(r.msg + '。已填的內容保留，日期已改為 ' + ((S.meetings.find(x => x.date === date.value) || {}).label || '（沒有可選的日期）') + '，確認後請再送出', 1); }
+  } }, i ? '儲存修改' : '確認送出');
+  show(h('h1', {}, i ? '修改議題' : '新增議題'), i ? h('p', {}, m.label + '　提案人：' + i.proposerName) : field('會議日期', date),
+    !i && m.notice && h('p', { className: 'sub' }, '最後通知已寄出；送出後會立刻另外通知受邀人。'),
+    field(i ? '修改者（請選自己的名字）' : '提案人', by), field('議題名稱（必填）', title), field('會議目的（必填）', purpose), field('預估分鐘數（必填）', min),
+    h('fieldset', {}, h('legend', {}, '受邀人（至少一位；提案人會自動列入出席）'), i && !m.canInvite && h('p', { className: 'sub' }, '週三 12:00 之後不能新增受邀人，只能移除。'), box),
+    field('補充說明（選填）', note), field('資料連結（選填）', link),
+    h('p', { className: 'sub' }, i ? '增減受邀人時，會立刻寄信通知受影響的人。' : '按下確認送出後，會立刻寄信給受邀人。'),
+    h('div', { className: 'row' }, send, h('button', { onclick: () => { if (!busy) { say(''); home(); } } }, '返回')));
+  scrollTo(0, 0);
+}
+function withdraw(m, i) {
+  say('');
+  const by = people(S.people, '請選擇');
+  const go = h('button', { className: 'd', onclick: async () => {
+    if (busy) return; if (!by.value) return say('請先選擇您的名字', 1);
+    busy = go.disabled = true; say('撤回中，請稍候…');
+    const r = await call({ action: 'withdraw', id: i.id, editor: by.value });
+    busy = go.disabled = false; say(r.msg, !r.ok); if (r.state) { home(); scrollTo(0, 0); }
+  } }, '確認撤回');
+  show(h('h1', {}, '撤回議題'), h('p', {}, m.label + '：' + i.title), h('p', { className: 'sub' }, '撤回後會立刻寄信通知受邀人與提案人。'), field('您的名字', by), h('div', { className: 'row' }, go, h('button', { onclick: () => { if (!busy) { say(''); home(); } } }, '返回')));
+  scrollTo(0, 0);
+}
+async function start() {
+  const r = await call({ action: 'load' });
+  if (r.ok) return home();
+  show(h('h1', {}, '主管會議'), h('p', {}, r.msg), !r.denied && h('button', { className: 'p', onclick: start }, '重新載入'));
+}
+addEventListener('hashchange', start); start();
+</script>
+</body>
+</html>
