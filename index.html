@@ -47,7 +47,7 @@ button.p{min-height:48px;font-weight:600}button.t{border:0;background:none;font-
 <div id="msg" role="status" aria-live="polite" hidden></div>
 <main id="app"><p>載入中…</p></main>
 <script>
-const VERSIONS = [{"version":"1.1.0","date":"2026-12-24","items":[{"text":"瀏覽器的上一頁、手機左滑都能回到首頁，不會離開網站","req":["1-2-3"]},{"text":"填到一半離開，內容會保留 24 小時","req":["2-2-5"]},{"text":"從哪一場按「新增議題」就登記哪一場，不會選錯日期","req":["2-1-4"]},{"text":"新增「會議性質」：做決定、討論意見、同步資訊","req":["2-2-2"]},{"text":"會議資料分成「會前希望與會同仁先過目」和「開會時會一起討論的文件」，可以放多份","req":["2-2-3"]},{"text":"提案人留在受邀人清單中，標示「自動出席」","req":["2-3-3"]},{"text":"首頁每個議題的「修改」放在標題右側，重點集中成一行","req":["1-3-2"]},{"text":"表單刪去說明小字，必填欄位標紅色 *；受邀人改成兩欄，不必捲很久","req":["2-2-7","2-3-4"]},{"text":"修改時增減受邀人，會先列出人名確認，再寄信","req":["3-1-4"]},{"text":"「儲存修改」放在右下角，「撤回議題」改成左邊的小字；撤回視窗以「保留議題」為預設","req":["3-2-1"]},{"text":"名單依部門順序排列；網頁名稱改為「主管會議議題登記站」","req":["5-2-4","1-1-2"]}]},{"version":"1.0.0","date":"2026-12-23","items":[{"text":"主管用手機打開連結就能登記議題、選受邀人，不必登入","req":["2-1-1","2-4-1","1-1-1"]},{"text":"送出後立刻寄信給受邀人；週二 16:00 寄出最後通知與日曆邀請","req":["4-1-1","4-2-1","4-4-1"]},{"text":"這一場沒有議題時，自動通知會議取消；假日標示休假停開","req":["5-1-1","5-1-2"]},{"text":"週三 12:00 前可以追加議題，會議開始前可以修改或撤回","req":["3-1-1","2-1-3","3-1-2","3-2-1"]},{"text":"漏填或填錯時，紅字顯示在該欄位下方","req":["2-2-4"]},{"text":"過去的場次用灰字，登記狀態放在日期右邊","req":["1-2-1","1-2-2"]},{"text":"可以查看每一版調整了什麼","req":["6-3-1"]}]}];
+const VERSIONS = [{"version":"1.2.0","date":"","items":[{"text":"登記議題後，會議立刻出現在提案人與受邀人的行事曆，不必等到會議前一天","req":["4-2-1","4-1-1"]},{"text":"提案人也會收到信","req":["4-1-2"]},{"text":"送出前先跳出視窗，確認會通知哪些人","req":["2-4-1"]},{"text":"送出後列出寄信給誰，以及加入哪一場行事曆","req":["2-4-2"]},{"text":"週二 16:00 改為寄出最終議程","req":["4-2-4"]},{"text":"臨時停開時，自動通知提案人與受邀人，並從行事曆移除","req":["5-1-3"]}]},{"version":"1.1.0","date":"2026-12-24","items":[{"text":"瀏覽器的上一頁、手機左滑都能回到首頁，不會離開網站","req":["1-2-3"]},{"text":"填到一半離開，內容會保留 24 小時","req":["2-2-5"]},{"text":"從哪一場按「新增議題」就登記哪一場，不會選錯日期","req":["2-1-4"]},{"text":"新增「會議性質」：做決定、討論意見、同步資訊","req":["2-2-2"]},{"text":"會議資料分成「會前希望與會同仁先過目」和「開會時會一起討論的文件」，可以放多份","req":["2-2-3"]},{"text":"提案人留在受邀人清單中，標示「自動出席」","req":["2-3-3"]},{"text":"首頁每個議題的「修改」放在標題右側，重點集中成一行","req":["1-3-2"]},{"text":"表單刪去說明小字，必填欄位標紅色 *；受邀人改成兩欄，不必捲很久","req":["2-2-7","2-3-4"]},{"text":"修改時增減受邀人，會先列出人名確認，再寄信","req":["3-1-4"]},{"text":"「儲存修改」放在右下角，「撤回議題」改成左邊的小字；撤回視窗以「保留議題」為預設","req":["3-2-1"]},{"text":"名單依部門順序排列；網頁名稱改為「主管會議議題登記站」","req":["5-2-4","1-1-2"]}]},{"version":"1.0.0","date":"2026-12-23","items":[{"text":"主管用手機打開連結就能登記議題、選受邀人，不必登入","req":["2-1-1","2-4-1","1-1-1"]},{"text":"送出後立刻寄信給受邀人；週二 16:00 寄出最後通知與日曆邀請","req":["4-1-1","4-2-1","4-4-1"]},{"text":"這一場沒有議題時，自動通知會議取消；假日標示休假停開","req":["5-1-1","5-1-2"]},{"text":"週三 12:00 前可以追加議題，會議開始前可以修改或撤回","req":["3-1-1","2-1-3","3-1-2","3-2-1"]},{"text":"漏填或填錯時，紅字顯示在該欄位下方","req":["2-2-4"]},{"text":"過去的場次用灰字，登記狀態放在日期右邊","req":["1-2-1","1-2-2"]},{"text":"可以查看每一版調整了什麼","req":["6-3-1"]}]}];
 const API = 'https://script.google.com/macros/s/AKfycbxlesZ64yUzKL9JAzKLQZJ98mmv-1ds_lIfUDqcnzocY6UAYGq3vrkXAltgZ0IpDMGR/exec';
 const app = document.getElementById('app'), bar = document.getElementById('msg');
 const NAME = '同心醫療：主管會議議題登記站', PRE = '會前希望與會同仁先過目', USE = '開會時會一起討論的文件', KINDS = ['做決定', '討論意見', '同步資訊'];
@@ -165,14 +165,23 @@ function makeFields() {
   };
   return { all, add, showErrors };
 }
-/** 彈出式確認視窗；按確認回傳 true。danger 表示不能復原的動作：確認用紅框，保留才是實心的預設選項 */
+/** 彈出式確認視窗；按確認回傳 true。沒給 noText 就只有一個按鈕。danger 表示不能復原的動作：確認用紅框，保留才是實心的預設選項 */
 function ask(title, text, yesText, noText, danger) {
   return new Promise(done => {
     const d = h('dialog', { 'aria-labelledby': 'dlg-t' }, h('h2', { id: 'dlg-t' }, title), h('p', {}, text)), yes = h('button', { className: danger ? 'd' : 'p', onclick: () => d.close('yes') }, yesText), no = h('button', { className: danger ? 'p' : '', onclick: () => d.close('') }, noText);
-    d.append(h('div', { className: 'row act' }, danger ? [yes, no] : [no, yes]));
+    d.append(h('div', { className: 'row act' }, !noText ? yes : danger ? [yes, no] : [no, yes]));
     d.addEventListener('close', () => { d.remove(); done(d.returnValue === 'yes'); });
-    document.body.append(d); d.showModal(); no.focus();
+    document.body.append(d); d.showModal(); (noText ? no : yes).focus();
   });
+}
+/** 送出後的結果：寄給誰（信箱放括號內）、加入哪一場行事曆、誰沒寄到。沒有寄信時只顯示一行訊息 */
+function result(r, action, label) {
+  if (!r.ok || !(r.sent || []).length) return say(r.msg, !r.ok);
+  const line = p => p.name + '（' + (p.email || '沒有信箱') + '）', good = r.sent.filter(p => !p.why), bad = r.sent.filter(p => p.why), out = [];
+  if (good.length) out.push('已寄信給：\n' + good.map(line).join('\n'));
+  if (bad.length) out.push('沒有寄成功，請自行聯絡：\n' + bad.map(p => line(p) + '：' + p.why).join('\n'));
+  out.push(r.cal === 'fail' ? '行事曆暫時沒有更新成功，系統會在幾分鐘內自動重試。' : action === 'create' ? '已加入行事曆：\n' + label + '14:00～15:00　主管會議' : '行事曆已同步更新。');
+  say(''); ask(good.length ? '通知已寄出' : '通知沒有寄成功', out.join('\n\n'), '知道了');
 }
 const newId = () => 'r' + Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
 function form(m, i) {
@@ -220,14 +229,15 @@ function form(m, i) {
   // 送出期間鎖住所有按鈕；失敗時把訊息放到對應欄位，沒有對應欄位才顯示在最上方
   const submit = async (q, btn, wait) => {
     const bs = [...app.querySelectorAll('button')]; save(); busy = true; bs.forEach(b => { b.disabled = true; }); const was = btn.textContent; btn.textContent = wait + '…'; say(wait + '，請稍候…', 'wait');
-    const r = await call(q); busy = false;
+    const label = (S.meetings.find(x => x.date === (q.date || m.date)) || m).label, r = await call(q); busy = false;
     const here = page.isConnected, done = r.ok || r.field === 'dup';
     if (done) { live = false; drafts.del(key); }
     if (!here) { // 送出期間按了上一頁
       if (!r.denied) { if (history.state && history.state.view) app.querySelectorAll('button').forEach(b => { b.disabled = false; }); else home(); }
+      if (r.ok) return result(r, q.action, label);
       return say(done ? r.msg : '沒有完成：' + r.msg + '。內容已保留，可按「繼續' + (i ? '修改' : '填寫') + '」', !r.ok);
     }
-    if (done) { const d = q.date || m.date; afterHome = () => { say(r.msg, !r.ok); const x = app.querySelector('[data-d="' + d + '"]'); if (x) x.scrollIntoView({ block: 'start' }); if (bar.offsetHeight) scrollBy(0, -bar.offsetHeight - 8); }; return leave(); }
+    if (done) { const d = q.date || m.date; afterHome = () => { result(r, q.action, label); const x = app.querySelector('[data-d="' + d + '"]'); if (x) x.scrollIntoView({ block: 'start' }); if (bar.offsetHeight) scrollBy(0, -bar.offsetHeight - 8); }; return leave(); }
     bs.forEach(b => { b.disabled = false; }); btn.textContent = was;
     let msg = r.msg;
     if (!i && r.state && !S.meetings.some(x => x.date === target() && x.canAdd)) { closed(); msg = '這一場已停止登記，請選擇要改到哪一場，內容已保留'; r.field = 'date'; }
@@ -239,14 +249,14 @@ function form(m, i) {
     const n = now(), q = { title: n.title, goal: n.goal, purpose: n.purpose, minutes: n.minutes, pre: n.pre, use: n.use, invitees: picked() };
     if (i) { // 只有增減受邀人才會寄信，寄之前先確認
       const name = id => who(id) || ((i.gone || []).find(p => p.id === id) || {}).name || id, plus = q.invitees.filter(x => !i.invitees.includes(x)), minus = i.invitees.filter(x => !q.invitees.includes(x));
-      if ((plus.length || minus.length) && !(await ask('儲存並寄信通知？', '會立刻寄信給：' + (plus.length ? '\n新增　' + plus.map(name).join('、') : '') + (minus.length ? '\n移除　' + minus.map(name).join('、') : ''), '儲存並通知', '回去修改') && page.isConnected)) return;
-    }
+      if ((plus.length || minus.length) && !(await ask('儲存並寄信通知？', '會立刻寄信給以下的人，並更新行事曆：' + (plus.length ? '\n新增　' + plus.map(name).join('、') : '') + (minus.length ? '\n移除　' + minus.map(name).join('、') : ''), '儲存並通知', '回去修改') && page.isConnected)) return;
+    } else if (!(await ask('確認送出？', '「' + n.title.trim() + '」\n' + S.meetings.find(x => x.date === target()).label + '14:00～15:00\n\n確認後會立刻寄信給以下的人，並加入他們的行事曆：\n提案人　' + who(by.value) + '\n受邀人　' + picked().map(who).join('、'), '確認送出', '回去修改') && page.isConnected)) return;
     submit(i ? Object.assign(q, { action: 'update', id: i.id, editor: by.value }) : Object.assign(q, { action: 'create', requestId: reqId, date: target(), proposer: by.value }), send, i ? '儲存中' : '送出中');
   } }, i ? '儲存修改' : '送出並通知受邀人');
   const off = i && h('button', { className: 'w', onclick: async () => {
     if (busy) return; say('');
     if (!F.showErrors(by.value ? [] : [['by', '請先選擇您的名字']])) return;
-    if (await ask('確定要撤回這個議題嗎？', m.label + '「' + i.title + '」\n撤回後會立刻寄信通知受邀人與提案人，無法復原。', '確認撤回', '保留議題', true) && page.isConnected) submit({ action: 'withdraw', id: i.id, editor: by.value }, off, '撤回中');
+    if (await ask('確定要撤回這個議題嗎？', m.label + '「' + i.title + '」\n撤回後會立刻寄信通知提案人與受邀人，並更新行事曆，無法復原。', '確認撤回', '保留議題', true) && page.isConnected) submit({ action: 'withdraw', id: i.id, editor: by.value }, off, '撤回中');
   } }, '撤回議題');
   const h1 = h('h1', { tabIndex: -1 }, i ? '修改議題' : '新增議題');
   const minBox = F.add('minutes', '預估時間', min); min.after('分鐘');
